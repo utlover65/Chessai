@@ -42,6 +42,10 @@ jobs:
         with:
           packages: 'platform-tools'
 
+      - name: Make gradlew executable
+        working-directory: android
+        run: chmod +x gradlew
+
       - name: Build release APK
         working-directory: android
         run: ./gradlew assembleRelease --no-daemon
