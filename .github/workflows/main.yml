@@ -47,7 +47,6 @@ jobs:
         run: chmod +x gradlew
 
       - name: Patch camera plugin build.gradle for Kotlin plugin
-        working-directory: android
         run: |
           # Add kotlin plugin application to Capacitor camera plugin's build.gradle
           sed -i "s/apply plugin: 'com.android.library'/apply plugin: 'com.android.library'\napply plugin: 'kotlin'/" node_modules/@capacitor/camera/android/build.gradle
