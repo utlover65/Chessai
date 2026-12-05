@@ -46,6 +46,12 @@ jobs:
         working-directory: android
         run: chmod +x gradlew
 
+      - name: Patch root build.gradle for Kotlin plugin
+        working-directory: android
+        run: |
+          sed -i "/classpath 'com.android.tools.build:gradle:/a \        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.0'" build.gradle
+          sed -i "/apply plugin: 'com.android.library'/i \apply plugin: 'kotlin'" build.gradle
+
       - name: Build release APK
         working-directory: android
         run: ./gradlew assembleRelease --no-daemon
