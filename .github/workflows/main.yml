@@ -46,15 +46,26 @@ jobs:
         working-directory: android
         run: chmod +x gradlew
 
-      - name: Patch camera plugin build.gradle for Kotlin plugin
+      - name: Patch Capacitor plugins build.gradle for Kotlin plugin
         run: |
-          # The @capacitor/camera 9.0.0 build.gradle uses a `kotlin {}` block but never
-          # applies the Kotlin plugin. Apply kotlin-android (NOT the JVM `kotlin`
+          # These Capacitor plugins use a `kotlin {}` block in their build.gradle but
+          # never apply the Kotlin plugin. Apply kotlin-android (NOT the JVM `kotlin`
           # plugin, which conflicts with Android) and add the plugin to the classpath.
+          # Fix: @capacitor/camera
           sed -i "s/apply plugin: 'com.android.library'/apply plugin: 'com.android.library'\napply plugin: 'kotlin-android'/" node_modules/@capacitor/camera/android/build.gradle
           sed -i "s|classpath 'com.android.tools.build:gradle:9.4.1'|classpath 'com.android.tools.build:gradle:9.4.1'\n        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.0'|" node_modules/@capacitor/camera/android/build.gradle
-          echo "--- patched build.gradle (head) ---"
-          head -30 node_modules/@capacitor/camera/android/build.gradle
+          # Fix: @capacitor/filesystem
+          sed -i "s/apply plugin: 'com.android.library'/apply plugin: 'com.android.library'\napply plugin: 'kotlin-android'/" node_modules/@capacitor/filesystem/android/build.gradle
+          sed -i "s|classpath 'com.android.tools.build:gradle:9.4.1'|classpath 'com.android.tools.build:gradle:9.4.1'\n        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.0'|" node_modules/@capacitor/filesystem/android/build.gradle
+          # Fix: @capgo/capacitor-screen-recorder
+          sed -i "s/apply plugin: 'com.android.library'/apply plugin: 'com.android.library'\napply plugin: 'kotlin-android'/" node_modules/@capgo/capacitor-screen-recorder/android/build.gradle
+          sed -i "s|classpath 'com.android.tools.build:gradle:9.4.1'|classpath 'com.android.tools.build:gradle:9.4.1'\n        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.0'|" node_modules/@capgo/capacitor-screen-recorder/android/build.gradle
+          echo "--- patched builds (first 22 lines each) ---"
+          head -22 node_modules/@capacitor/camera/android/build.gradle
+          echo "==="
+          head -22 node_modules/@capacitor/filesystem/android/build.gradle
+          echo "==="
+          head -22 node_modules/@capgo/capacitor-screen-recorder/android/build.gradle
 
       - name: Build release APK
         working-directory: android
