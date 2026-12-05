@@ -1,0 +1,8 @@
+{
+  "appId": "com.chessvision.ai",
+  "appName": "ChessVision AI",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

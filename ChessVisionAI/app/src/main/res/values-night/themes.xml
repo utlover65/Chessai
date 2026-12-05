@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ChessVisionAI" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/primary</item>
+        <item name="android:colorPrimaryContainer">@color/primaryContainer</item>
+        <item name="android:colorOnPrimary">@color/onPrimary</item>
+        <item name="android:colorSecondary">@color/secondary</item>
+        <item name="android:colorOnSecondary">@color/onSecondary</item>
+        <item name="android:colorError">@color/error</item>
+        <item name="android:colorOnError">@color/onError</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="android:colorSurface">@color/surface</item>
+        <item name="android:colorOnBackground">@color/onBackground</item>
+        <item name="android:colorOnSurface">@color/onSurface</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor" tools:targetApi="lollipop">@color/background</item>
+        <item name="android:navigationBarColor" tools:targetApi="lollipop">@color/background</item>
+    </style>
+</resources>

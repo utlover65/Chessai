@@ -1,0 +1,13 @@
+<resources>
+    <dimen name="board_margin">16dp</dimen>
+    <dimen name="square_padding">2dp</dimen>
+    <dimen name="piece_size">48dp</dimen>
+    <dimen name="fab_size">56dp</dimen>
+    <dimen name="overlay_width">320dp</dimen>
+    <dimen name="overlay_min_width">240dp</dimen>
+    <dimen name="button_height">48dp</dimen>
+    <dimen name="card_corner">12dp</dimen>
+    <dimen name="text_small">12sp</dimen>
+    <dimen name="text_medium">16sp</dimen>
+    <dimen name="text_large">20sp</dimen>
+</resources>
