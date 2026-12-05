@@ -46,11 +46,13 @@ jobs:
         working-directory: android
         run: chmod +x gradlew
 
-      - name: Patch root build.gradle for Kotlin plugin
+      - name: Patch camera plugin build.gradle for Kotlin plugin
         working-directory: android
         run: |
-          sed -i "/classpath 'com.android.tools.build:gradle:/a \        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.0'" build.gradle
-          sed -i "/apply plugin: 'com.android.library'/i \apply plugin: 'kotlin'" build.gradle
+          # Add kotlin plugin application to Capacitor camera plugin's build.gradle
+          sed -i "s/apply plugin: 'com.android.library'/apply plugin: 'com.android.library'\napply plugin: 'kotlin'/" node_modules/@capacitor/camera/android/build.gradle
+          # Add kotlin gradle plugin classpath to the buildscript dependencies
+          sed -i "s/classpath 'com.android.tools.build:gradle:9.4.1'/classpath 'com.android.tools.build:gradle:9.4.1'\n        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.0'/" node_modules/@capacitor/camera/android/build.gradle
 
       - name: Build release APK
         working-directory: android
