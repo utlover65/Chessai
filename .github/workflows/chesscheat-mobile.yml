@@ -3,10 +3,14 @@ name: Build Chesscheat Mobile
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
     paths:
       - 'ChesscheatMobile/**'
       - '.github/workflows/chesscheat-mobile.yml'
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -20,22 +24,35 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up JDK
+      - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: ''
 
-      - name: Build native APK
+      - name: Install Android SDK 35
         run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          sdkmanager --install \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
 
-      - name: Upload APK
+      - name: Set up Gradle 8.11.1
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Build native Android APK
+        run: |
+          gradle --no-daemon --stacktrace :app:assembleDebug
+
+      - name: Upload native APK
         uses: actions/upload-artifact@v4
         with:
           name: ChesscheatMobile-debug
           path: ChesscheatMobile/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
