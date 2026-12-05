@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.utlover65.chesscheatmobile'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.utlover65.chesscheatmobile'
+        minSdk 26
+        targetSdk 35
+        versionCode 3
+        versionName '0.3.0'
+    }
+}

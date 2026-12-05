@@ -1,0 +1,23 @@
+{
+  "labels": [
+    ".",
+    "p",
+    "n",
+    "b",
+    "r",
+    "q",
+    "k",
+    "P",
+    "N",
+    "B",
+    "R",
+    "Q",
+    "K"
+  ],
+  "input": "24x24 binary ink mask flattened; LinearSVC",
+  "training_source": "User-provided Chess.com custom-piece opening screenshot",
+  "synthetic_examples_per_class": 1000,
+  "training_accuracy": 1.0,
+  "source_tile_accuracy": 1.0,
+  "limitations": "Trained on one custom theme screenshot; not universal across all chess themes. Accuracy on the source tiles is not an independent generalization benchmark."
+}
