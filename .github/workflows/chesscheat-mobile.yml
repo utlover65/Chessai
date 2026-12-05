@@ -1,47 +1,41 @@
-name: Build Chesscheat Mobile APK
+name: Build Chesscheat Mobile
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - "ChesscheatMobile/**"
-      - ".github/workflows/chesscheat-mobile.yml"
-  workflow_dispatch:
-
-permissions:
-  contents: read
+      - 'ChesscheatMobile/**'
+      - '.github/workflows/chesscheat-mobile.yml'
 
 jobs:
   build:
-    name: Build Android debug APK
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ChesscheatMobile
+
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: Set up JDK
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
-
-      - name: Set up Gradle 8.11.1
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.11.1"
+          java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v4
-        with:
-          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
+        uses: android-actions/setup-android@v3
 
-      - name: Build debug APK
-        working-directory: ChesscheatMobile
-        run: gradle --no-daemon :app:assembleDebug
+      - name: Build native APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
-      - name: Upload debug APK
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: ChesscheatMobile-debug-apk
+          name: ChesscheatMobile-debug
           path: ChesscheatMobile/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
